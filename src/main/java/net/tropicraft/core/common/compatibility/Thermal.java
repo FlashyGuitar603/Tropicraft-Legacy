@@ -116,8 +116,7 @@ public class Thermal {
 
         // Fluid Transposer
 
-        TransposerManager.addFillRecipe(4000, new ItemStack(BUCKET), new ItemStack(tropicsWaterBucket), new FluidStack(TCFluidRegistry.tropicsWater, 1000), false);
-        TransposerManager.addExtractRecipe(400, new ItemStack(tropicsWaterBucket), new ItemStack(BUCKET), new FluidStack(TCFluidRegistry.tropicsWater, 1000), 100, false);
+        TransposerManager.addFillRecipe(4000, new ItemStack(BUCKET), new ItemStack(tropicsWaterBucket), new FluidStack(TCFluidRegistry.tropicsWater, 1000), true);
 
     }
 
