@@ -309,7 +309,9 @@ public class BlockRegistry extends TropicraftRegistry {
 		leaves = registerBlock(registry, new BlockTropicraftLeaves(), "leaves", new MultiBlockItemCreator(TropicraftLeaves.VALUES).withOredict("treeLeaves", OreDictionary.WILDCARD_VALUE));
 		fruitLeaves = registerBlock(registry, new BlockFruitLeaves(), "leaves_fruit", new MultiBlockItemCreator(TropicraftFruitLeaves.VALUES).withOredict("treeLeaves", OreDictionary.WILDCARD_VALUE));
 
-		bambooChest = registerBlock(registry, new BlockBambooChest(), Names.BAMBOO_CHEST);
+		bambooChest = registerBlock(registry, new BlockBambooChest(), Names.BAMBOO_CHEST,
+			new SimpleItemCreator(Names.BAMBOO_CHEST, true).withOredict("chest", OreDictionary.WILDCARD_VALUE));
+
 		//bambooMug = registerBlock(registry, new BlockBambooMug(), Names.BAMBOO_MUG);
 		
 		saplings = registerBlock(registry, new BlockTropicsSapling(), "sapling", new StandardItemCreator(TropicraftSaplings.VALUES).withOredict("treeSapling", OreDictionary.WILDCARD_VALUE));
@@ -317,8 +319,10 @@ public class BlockRegistry extends TropicraftRegistry {
 		coconut = registerBlock(registry, new BlockCoconut(), Names.COCONUT);
 
 		pineapple = registerBlock(registry, new BlockPineapple(), "pineapple");
-		iris = registerBlock(registry, new BlockIris(), "iris");
-		//	OreDictionary.registerOre("flower", pineapple);
+		iris = registerBlock(registry, new BlockIris(), "iris"
+				//, new SimpleItemCreator("iris", true).withOredict("flower", OreDictionary.WILDCARD_VALUE)
+				// Assigning this block to the flower ore dictionary for some reason breaks it's item model
+		);
 
 		coffeePlant = registerBlock(registry, new BlockCoffeeBush(), "coffee_bush", (IBlockItemRegistrar) null);
 
@@ -351,8 +355,8 @@ public class BlockRegistry extends TropicraftRegistry {
 		palmTrapdoor = registerBlockNoItem(registry, new BlockPalmTrapdoor(), Names.PALM_TRAPDOOR);
 		thatchTrapdoor = registerBlockNoItem(registry, new BlockThatchTrapdoor(), Names.THATCH_TRAPDOOR);
 
-		bambooCraftingTable = registerBlock(registry, new BlockBambooCraftingTable(), Names.BAMBOO_CRAFTING_TABLE);
-		//	OreDictionary.registerOre("workbench", bambooCraftingTable);
+		bambooCraftingTable = registerBlock(registry, new BlockBambooCraftingTable(), Names.BAMBOO_CRAFTING_TABLE,
+				new SimpleItemCreator(Names.BAMBOO_CRAFTING_TABLE, true).withOredict("workbench", OreDictionary.WILDCARD_VALUE));
 
 		bongo = registerBlock(registry, new BlockBongoDrum(), Names.BONGO, new MultiBlockItemCreator(TropicraftBongos.VALUES));
 
@@ -390,19 +394,44 @@ public class BlockRegistry extends TropicraftRegistry {
     }
 
 	public static void init() {
-	    setFireInfo(BlockRegistry.leaves, 30, 60);
-	    setFireInfo(BlockRegistry.fruitLeaves, 30, 60);
-	    setFireInfo(BlockRegistry.logs, 5, 5);
-	    setFireInfo(BlockRegistry.mahoganyStairs, 5, 20);
-	    setFireInfo(BlockRegistry.palmStairs, 5, 20);
-	    setFireInfo(BlockRegistry.thatchFence, 30, 60);
-	    setFireInfo(BlockRegistry.thatchStairs, 30, 60);
-	    setFireInfo(BlockRegistry.thatchStairsFuzzy, 30, 60);
-	    setFireInfo(BlockRegistry.thatchFenceGate, 30, 60);
-	    setFireInfo(BlockRegistry.planks, 5, 20);
-	    setFireInfo(BlockRegistry.flowers, 60, 100);
-	    setFireInfo(BlockRegistry.iris, 60, 100);
-	    setFireInfo(BlockRegistry.pineapple, 60, 100);
+	    setFireInfo(leaves, 30, 60);
+	    setFireInfo(fruitLeaves, 30, 60);
+	    setFireInfo(logs, 5, 5);
+	    setFireInfo(mahoganyStairs, 5, 20);
+	    setFireInfo(palmStairs, 5, 20);
+	    setFireInfo(thatchFence, 30, 60);
+	    setFireInfo(thatchStairs, 30, 60);
+	    setFireInfo(thatchStairsFuzzy, 30, 60);
+	    setFireInfo(thatchFenceGate, 30, 60);
+	    setFireInfo(planks, 5, 20);
+	    setFireInfo(flowers, 60, 100);
+	    setFireInfo(iris, 60, 100);
+	    setFireInfo(pineapple, 60, 100);
+
+		setFireInfo(bambooChest, 5, 20);
+		//setFireInfo(slabs, 5, 20);// Of course there's no easy way to stop chunk slabs from also burning
+		setFireInfo(bambooShoot, 5, 5);
+		setFireInfo(saplings, 30, 60);
+		setFireInfo(bambooCraftingTable, 5, 20);
+		setFireInfo(tikiTorch, 5, 5);
+		setFireInfo(bongo, 5, 20);
+
+		setFireInfo(bambooFence, 30, 60);
+		setFireInfo(mahoganyFence, 30, 60);
+		setFireInfo(palmFence, 30, 60);
+		setFireInfo(bambooFenceGate, 30, 60);
+		setFireInfo(palmFenceGate, 30, 60);
+		setFireInfo(mahoganyFenceGate, 30, 60);
+		setFireInfo(bambooLadder, 30, 60);
+
+		setFireInfo(bambooDoor, 5, 20);
+		setFireInfo(mahoganyDoor, 5, 20);
+		setFireInfo(palmDoor, 5, 20);
+		setFireInfo(thatchDoor, 5, 20);
+		setFireInfo(bambooTrapdoor, 5, 20);
+		setFireInfo(mahoganyTrapdoor, 5, 20);
+		setFireInfo(palmTrapdoor, 5, 20);
+		setFireInfo(thatchTrapdoor, 5, 20);
 	}
 
 	private static final void setFireInfo(Block block, int encouragement, int flammability) {
