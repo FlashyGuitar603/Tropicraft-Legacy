@@ -67,7 +67,7 @@ public class BlockTropicraftFlowerPot extends BlockTropicraft implements ITileEn
 	public EnumBlockRenderType getRenderType(IBlockState state) {
 		return EnumBlockRenderType.MODEL;
 	}
-	
+
 	@Override
     @SideOnly(Side.CLIENT)
     public BlockRenderLayer getBlockLayer() {
@@ -84,7 +84,7 @@ public class BlockTropicraftFlowerPot extends BlockTropicraft implements ITileEn
 		ItemStack heldItem = playerIn.getHeldItemMainhand();
 	    if (!heldItem.isEmpty() && heldItem.getItem() instanceof ItemBlock) {
 			TileEntityTropicraftFlowerPot flowerPotTE = this.getTileEntity(worldIn, pos);
-			
+
 			if (flowerPotTE == null) {
 				return false;
 			} else if (flowerPotTE.getFlowerPotItem() != null) {
@@ -158,7 +158,7 @@ public class BlockTropicraftFlowerPot extends BlockTropicraft implements ITileEn
             worldIn.setBlockToAir(pos);
         }
     }
-	
+
 	@Override
     public void onBlockHarvested(World worldIn, BlockPos pos, IBlockState state, EntityPlayer player) {
         super.onBlockHarvested(worldIn, pos, state, player);
@@ -171,7 +171,7 @@ public class BlockTropicraftFlowerPot extends BlockTropicraft implements ITileEn
             }
         }
     }
-    
+
     /**
      * Get the Item that this Block should drop when harvested.
      */
@@ -182,7 +182,6 @@ public class BlockTropicraftFlowerPot extends BlockTropicraft implements ITileEn
     public Item getItemDropped(IBlockState state, Random rand, int fortune)
 	{
 		return ItemRegistry.flowerPot;
-		// Somehow get the flower inside the pot and drop that too
 	}
 
 	@Override
@@ -194,7 +193,7 @@ public class BlockTropicraftFlowerPot extends BlockTropicraft implements ITileEn
 	public int getMetaFromState(IBlockState state) {
 		return 0;
 	}
-    
+
     @Override
     public IBlockState getActualState(IBlockState state, IBlockAccess worldIn, BlockPos pos) {
         TropicraftFlowerType flowerType = TropicraftFlowerType.EMPTY;
@@ -293,7 +292,7 @@ public class BlockTropicraftFlowerPot extends BlockTropicraft implements ITileEn
 
         return state.withProperty(CONTENTS, flowerType);
     }
-    
+
     /**
      * Returns a new instance of a block's tile entity class. Called on placing the block.
      */
@@ -301,11 +300,33 @@ public class BlockTropicraftFlowerPot extends BlockTropicraft implements ITileEn
     public TileEntity createNewTileEntity(World worldIn, int meta) {
         return TileEntityFactory.getFlowerPotTE();
     }
-    
+
     @Nullable
     private TileEntityTropicraftFlowerPot getTileEntity(World worldIn, BlockPos pos) {
         TileEntity tileentity = worldIn.getTileEntity(pos);
         return tileentity instanceof TileEntityTropicraftFlowerPot ? (TileEntityTropicraftFlowerPot)tileentity : null;
     }
 
+	public void getDrops(net.minecraft.util.NonNullList<ItemStack> drops, IBlockAccess world, BlockPos pos, IBlockState state, int fortune)
+	{
+		super.getDrops(drops, world, pos, state, fortune);
+		TileEntityTropicraftFlowerPot te = world.getTileEntity(pos) instanceof TileEntityTropicraftFlowerPot ? (TileEntityTropicraftFlowerPot)world.getTileEntity(pos) : null;
+		if (te != null && te.getFlowerPotItem() != null)
+			drops.add(new ItemStack(te.getFlowerPotItem(), 1, te.getFlowerPotData()));
+	}
+
+	public boolean removedByPlayer(IBlockState state, World world, BlockPos pos, EntityPlayer player, boolean willHarvest)
+	{
+		if (willHarvest) return true; //If it will harvest, delay deletion of the block until after getDrops
+		return super.removedByPlayer(state, world, pos, player, willHarvest);
+	}
+	/**
+	 * Spawns the block's drops in the world. By the time this is called the Block has possibly been set to air via
+	 * Block.removedByPlayer
+	 */
+	public void harvestBlock(World world, EntityPlayer player, BlockPos pos, IBlockState state, @Nullable TileEntity te, ItemStack tool)
+	{
+		super.harvestBlock(world, player, pos, state, te, tool);
+		world.setBlockToAir(pos);
+	}
 }
