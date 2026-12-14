@@ -8,6 +8,8 @@ public enum TropicraftSlabs implements ITropicraftVariant {
 	CHUNK(2, MapColor.BLACK, BlockHardnessValues.CHUNK.hardness, BlockHardnessValues.CHUNK.resistance),
 	PALM(3, MapColor.BROWN, BlockHardnessValues.PALM.hardness, BlockHardnessValues.PALM.resistance),
     MAHOGANY(4, MapColor.BROWN, BlockHardnessValues.MAHOGANY.hardness, BlockHardnessValues.MAHOGANY.resistance),
+	CHUNK_BRICKS(5, MapColor.BLACK, BlockHardnessValues.CHUNK.hardness, BlockHardnessValues.CHUNK.resistance),
+	CHUNK_TILES(6, MapColor.BLACK, BlockHardnessValues.CHUNK.hardness, BlockHardnessValues.CHUNK.resistance),
     ;
 
     private final float hardness;

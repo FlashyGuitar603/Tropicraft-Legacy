@@ -9,6 +9,10 @@
         "half=top,variant=palm": { "model": "tropicraft:palm_upper_slab" },
         "half=bottom,variant=palm": { "model": "tropicraft:palm_slab" },
         "half=top,variant=mahogany": { "model": "tropicraft:mahogany_upper_slab" },
-        "half=bottom,variant=mahogany": { "model": "tropicraft:mahogany_slab" }
+        "half=bottom,variant=mahogany": { "model": "tropicraft:mahogany_slab" },
+        "half=top,variant=chunk_bricks": { "model": "tropicraft:chunk_upper_slab_bricks" },
+        "half=bottom,variant=chunk_bricks": { "model": "tropicraft:chunk_slab_bricks" },
+        "half=top,variant=chunk_tiles": { "model": "tropicraft:chunk_upper_slab_tiles" },
+        "half=bottom,variant=chunk_tiles": { "model": "tropicraft:chunk_slab_tiles" }
     }
 }

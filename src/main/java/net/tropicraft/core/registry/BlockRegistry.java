@@ -125,6 +125,12 @@ public class BlockRegistry extends TropicraftRegistry {
     }
 
     public static Block chunk;
+	public static Block chunkBricks;
+	public static Block chunkBricksCracked;
+	public static Block chunkBricksMossy;
+	public static Block chunkTiles;
+	public static Block chunkTilesCracked;
+	public static Block chunkChiseled;
 	public static Block zirconiumBlock;
 
     public static BlockTropicraftEnumVariants<TropicraftOres> ore;
@@ -149,6 +155,8 @@ public class BlockRegistry extends TropicraftRegistry {
 
     /** Stairs */
     public static Block chunkStairs;
+	public static Block chunkStairsBricks;
+	public static Block chunkStairsTiles;
     public static Block thatchStairs;
     public static Block bambooStairs;
     public static Block palmStairs;
@@ -231,6 +239,12 @@ public class BlockRegistry extends TropicraftRegistry {
         
         IForgeRegistry<Block> registry = event.getRegistry();
 		chunk = registerBlock(registry, new BlockChunkOHead(), Names.BLOCK_CHUNK_O_HEAD);
+		chunkBricks = registerBlock(registry, new BlockChunkOHead(), "chunk_bricks");
+		chunkBricksCracked = registerBlock(registry, new BlockChunkOHead(), "chunk_bricks_cracked");
+		chunkBricksMossy = registerBlock(registry, new BlockChunkOHead(), "chunk_bricks_mossy");
+		chunkTiles = registerBlock(registry, new BlockChunkOHead(), "chunk_tiles");
+		chunkTilesCracked = registerBlock(registry, new BlockChunkOHead(), "chunk_tiles_cracked");
+		chunkChiseled  = registerBlock(registry, new BlockChunkOHead(), "chunk_chiseled");
 
 		zirconiumBlock = registerBlock(registry, new BlockZirconiumBlock(), Names.BLOCK_ZIRCONIUM);
 
@@ -279,33 +293,35 @@ public class BlockRegistry extends TropicraftRegistry {
 		bundles = registerBlock(registry, new BlockBundle(Material.WOOD), "bundle", new StandardItemCreator(TropicraftBundles.values())
 		        .withOredict("blockThatch", TropicraftBundles.THATCH.getMeta())
 		        .withOredict("blockBamboo", TropicraftBundles.BAMBOO.getMeta()));
-		
+
 		seaweed = registerBlockNoItem(registry, new BlockSeaweed(), "seaweed");
 
 		slabs = new BlockTropicraftSlab(Material.WOOD, false);
 		doubleSlabs = new BlockTropicraftSlab(Material.WOOD, true);
-		
+
 		IBlockItemRegistrar slabRegistrar = new MultiBlockItemCreator(TropicraftSlabs.VALUES) {
-		    
+
 		    @Override
 		    public ItemTropicraftSlab getItem(Block block) {
 		        return new ItemTropicraftSlab(block, slabs, doubleSlabs);
 		    }
 		}.withOredict("slabWood", TropicraftSlabs.PALM.getMeta(), TropicraftSlabs.MAHOGANY.getMeta());
-		
+
 		slabs = registerBlock(registry, slabs, "slab", slabRegistrar);
 		doubleSlabs = registerBlock(registry, doubleSlabs, "double_slab", slabRegistrar);
-		
+
 		planks = registerBlock(registry, new BlockTropicraftPlank(Material.WOOD), "plank", new MultiBlockItemCreator(TropicraftPlanks.VALUES).withOredict("plankWood", OreDictionary.WILDCARD_VALUE));
-		
+
 		bambooShoot = registerBlock(registry, new BlockBambooShoot(), Names.BAMBOO_SHOOT, new SimpleItemCreator(Names.BAMBOO_SHOOT, false).withOredict("bamboo", 0).withOredict("cropBambooshoot", 0).withOredict("cropBamboo", 0));
 		thatchStairs = registerBlock(registry, new BlockTropicraftStairs(bundles.defaultForVariant(TropicraftBundles.THATCH)), Names.BLOCK_THATCH_STAIRS, new SimpleItemCreator(Names.BLOCK_THATCH_STAIRS, true));
 		bambooStairs = registerBlock(registry, new BlockTropicraftStairs(bundles.defaultForVariant(TropicraftBundles.BAMBOO)), Names.BLOCK_BAMBOO_STAIRS, new SimpleItemCreator(Names.BLOCK_BAMBOO_STAIRS, true));
 		palmStairs = registerBlock(registry, new BlockTropicraftStairs(planks.defaultForVariant(TropicraftPlanks.PALM)), Names.BLOCK_PALM_STAIRS, new SimpleItemCreator(Names.BLOCK_PALM_STAIRS, true).withOredict("stairsWood", OreDictionary.WILDCARD_VALUE));
 		chunkStairs = registerBlock(registry, new BlockTropicraftStairs(chunk.getDefaultState()), Names.BLOCK_CHUNK_O_HEAD_STAIRS, new SimpleItemCreator(Names.BLOCK_CHUNK_O_HEAD_STAIRS, true));
+		chunkStairsBricks = registerBlock(registry, new BlockTropicraftStairs(chunk.getDefaultState()), "chunk_stairs_bricks", new SimpleItemCreator("chunk_stairs_bricks", true));
+		chunkStairsTiles = registerBlock(registry, new BlockTropicraftStairs(chunk.getDefaultState()), "chunk_stairs_tiles", new SimpleItemCreator("chunk_stairs_tiles", true));
 		mahoganyStairs = registerBlock(registry, new BlockTropicraftStairs(planks.defaultForVariant(TropicraftPlanks.MAHOGANY)), Names.BLOCK_MAHOGANY_STAIRS, new SimpleItemCreator(Names.BLOCK_MAHOGANY_STAIRS, true).withOredict("stairsWood", OreDictionary.WILDCARD_VALUE));
 		thatchStairsFuzzy = registerBlock(registry, new BlockTropicraftStairsFuzzy(bundles.defaultForVariant(TropicraftBundles.THATCH)), Names.BLOCK_THATCH_STAIRS_FUZZY, new SimpleItemCreator(Names.BLOCK_THATCH_STAIRS_FUZZY, true));
-	
+
 		leaves = registerBlock(registry, new BlockTropicraftLeaves(), "leaves", new MultiBlockItemCreator(TropicraftLeaves.VALUES).withOredict("treeLeaves", OreDictionary.WILDCARD_VALUE));
 		fruitLeaves = registerBlock(registry, new BlockFruitLeaves(), "leaves_fruit", new MultiBlockItemCreator(TropicraftFruitLeaves.VALUES).withOredict("treeLeaves", OreDictionary.WILDCARD_VALUE));
 
@@ -372,7 +388,7 @@ public class BlockRegistry extends TropicraftRegistry {
 		bambooFence = registerBlock(registry, new BlockTropicraftFence(bambooFenceGate, Material.WOOD, MapColor.SAND, SoundType.PLANT), "bamboo_fence");
 		thatchFence = registerBlock(registry, new BlockTropicraftFence(thatchFenceGate, PLANTS, MapColor.SAND, SoundType.PLANT), "thatch_fence");
 		chunkFence = registerBlock(registry, new BlockTropicraftFence(chunkFenceGate, Material.ROCK, MapColor.SAND, SoundType.STONE), "chunk_fence");
-		
+
 		palmFence = registerBlock(registry, new BlockTropicraftFence(palmFenceGate, Material.WOOD, MapColor.SAND, SoundType.WOOD), "palm_fence",
 		        new SimpleItemCreator("palm_fence", true).withOredict("fenceWood", OreDictionary.WILDCARD_VALUE));
 		mahoganyFence = registerBlock(registry, new BlockTropicraftFence(mahoganyFenceGate, Material.WOOD, MapColor.SAND, SoundType.WOOD), "mahogany_fence",
@@ -380,7 +396,7 @@ public class BlockRegistry extends TropicraftRegistry {
 
 		bambooLadder = registerBlock(registry, new BlockTropicraftLadder().setHardness(BlockHardnessValues.BAMBOO.hardness).setResistance(BlockHardnessValues.BAMBOO.resistance), Names.BAMBOO_LADDER);
 		packedPurifiedSand = registerBlock(registry, new BlockPackedPurifiedSand(), "packed_purified_sand");
-		
+
 		// Water must be after fences to reference them in ctor
         tropicsWater = registerBlockNoItem(registry, new BlockTropicsWater(TCFluidRegistry.tropicsWater, Material.WATER), Names.TROPICS_WATER);
         tropicsPortal = registerBlockNoItem(registry, new BlockTropicsPortal(TCFluidRegistry.tropicsPortal, Material.WATER, false), Names.TROPICS_PORTAL);

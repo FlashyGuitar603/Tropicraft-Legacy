@@ -34,9 +34,9 @@ tile.tropicraft.bongo.small.name=Small Bongo Drum
 tile.tropicraft.bundle.bamboo.name=Bamboo Bundle
 tile.tropicraft.bundle.thatch.name=Thatch Bundle
 tile.tropicraft.chunk.name=Chunk O' Head
-tile.tropicraft.chunk_fence.name=Chunk Fence
-tile.tropicraft.chunk_fence_gate.name=Chunk Fence Gate
-tile.tropicraft.chunk_stairs.name=Chunk O' Head Stairs
+tile.tropicraft.chunk_fence.name=Chunk O' Fence
+tile.tropicraft.chunk_fence_gate.name=Chunk O' Fence Gate
+tile.tropicraft.chunk_stairs.name=Chunk O' Stairs
 tile.tropicraft.coconut.name=Coconut
 tile.tropicraft.coral.brain.name=Brain Coral
 tile.tropicraft.coral.fire.name=Fire Coral
@@ -110,7 +110,7 @@ tile.tropicraft.sapling.orange.name=Orange Sapling
 tile.tropicraft.sapling.palm.name=Palm Tree Sapling
 tile.tropicraft.sifter.name=Sifter
 tile.tropicraft.slab.bamboo.name=Bamboo Slab
-tile.tropicraft.slab.chunk.name=Chunk Slab
+tile.tropicraft.slab.chunk.name=Chunk O' Slab
 tile.tropicraft.slab.mahogany.name=Mahogany Slab
 tile.tropicraft.slab.palm.name=Palm Slab
 tile.tropicraft.slab.thatch.name=Thatch Slab
@@ -120,6 +120,17 @@ tile.tropicraft.thatch_stairs.name=Thatch Stairs
 tile.tropicraft.thatch_stairs_fuzzy.name=Thatch Roof
 tile.tropicraft.tiki_torch.name=Tiki Torch
 tile.tropicraft.zirconium_block.name=Zirconium Block
+tile.tropicraft.chunk_bricks.name=Chunk O' Bricks
+tile.tropicraft.chunk_bricks_cracked.name=Cracked Chunk O' Bricks
+tile.tropicraft.chunk_bricks_mossy.name=Mossy Chunk O' Bricks
+tile.tropicraft.chunk_tiles.name=Chunk O' Tiles
+tile.tropicraft.chunk_tiles_cracked.name=Cracked Chunk O' Tiles
+tile.tropicraft.chunk_chiseled.name=Chiseled Chunk O' Head
+tile.tropicraft.slab.chunk_bricks.name=Chunk O' Bricks Slab
+tile.tropicraft.slab.chunk_tiles.name=Chunk O' Tiles
+
+tile.tropicraft.chunk_stairs_bricks.name=Chunk O' Bricks Stairs
+tile.tropicraft.chunk_stairs_tiles.name=Chunk O' Tiles Stairs
 
 # Item localizations
 

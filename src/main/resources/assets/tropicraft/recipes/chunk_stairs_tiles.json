@@ -1,0 +1,17 @@
+{
+  "result": {
+    "item": "tropicraft:chunk_stairs_tiles",
+    "count": 4
+  },
+  "pattern": [
+    "X  ",
+    "XX ",
+    "XXX"
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": {
+      "item": "tropicraft:chunk_tiles"
+    }
+  }
+}

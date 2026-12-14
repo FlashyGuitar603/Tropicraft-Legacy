@@ -34,6 +34,9 @@ public class SmeltingRegistry extends TropicraftRegistry {
         GameRegistry.addSmelting(TropicraftOres.AZURITE.makeStack(ore), new ItemStack(ItemRegistry.azurite), 0.7F);
         GameRegistry.addSmelting(TropicraftOres.EUDIALYTE.makeStack(ore), new ItemStack(ItemRegistry.eudialyte), 0.7F);
         GameRegistry.addSmelting(TropicraftOres.ZIRCON.makeStack(ore), new ItemStack(ItemRegistry.zircon), 0.7F);
+
+        GameRegistry.addSmelting(BlockRegistry.chunkBricks, new ItemStack(BlockRegistry.chunkBricksCracked), 0.1F);
+        GameRegistry.addSmelting(BlockRegistry.chunkTiles, new ItemStack(BlockRegistry.chunkTilesCracked), 0.1F);
     }
 
     /**

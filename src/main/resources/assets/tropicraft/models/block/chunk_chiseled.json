@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "tropicraft:blocks/chunk_chiseled_side",
+    "down": "tropicraft:blocks/chunk_chiseled_top",
+    "up": "tropicraft:blocks/chunk_chiseled_top",
+    "north": "tropicraft:blocks/chunk_chiseled_side",
+    "east": "tropicraft:blocks/chunk_chiseled_side",
+    "south": "tropicraft:blocks/chunk_chiseled_side",
+    "west": "tropicraft:blocks/chunk_chiseled_side"
+  }
+}
