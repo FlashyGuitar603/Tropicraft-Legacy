@@ -218,6 +218,10 @@ public class BlockRegistry extends TropicraftRegistry {
 	public static Block palmFence;
 	public static Block mahoganyFence;
 
+	public static Block chunkWall;
+	public static Block chunkWallBricks;
+	public static Block chunkWallTiles;
+
 	public static BlockFenceGate bambooFenceGate;
 	public static BlockFenceGate thatchFenceGate;
 	public static BlockFenceGate chunkFenceGate;
@@ -393,6 +397,10 @@ public class BlockRegistry extends TropicraftRegistry {
 		        new SimpleItemCreator("palm_fence", true).withOredict("fenceWood", OreDictionary.WILDCARD_VALUE));
 		mahoganyFence = registerBlock(registry, new BlockTropicraftFence(mahoganyFenceGate, Material.WOOD, MapColor.SAND, SoundType.WOOD), "mahogany_fence",
 		        new SimpleItemCreator("mahogany_fence", true).withOredict("fenceWood", OreDictionary.WILDCARD_VALUE));
+
+		chunkWall = registerBlock(registry, new BlockTropicraftWall(2.0F), "chunk_wall");
+		chunkWallBricks = registerBlock(registry, new BlockTropicraftWall(2.0F), "chunk_wall_bricks");
+		chunkWallTiles = registerBlock(registry, new BlockTropicraftWall(2.0F), "chunk_wall_tiles");
 
 		bambooLadder = registerBlock(registry, new BlockTropicraftLadder().setHardness(BlockHardnessValues.BAMBOO.hardness).setResistance(BlockHardnessValues.BAMBOO.resistance), Names.BAMBOO_LADDER);
 		packedPurifiedSand = registerBlock(registry, new BlockPackedPurifiedSand(), "packed_purified_sand");

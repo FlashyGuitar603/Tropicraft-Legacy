@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "tropicraft:chunk_tiles"
+    }
+  },
+  "result": {
+    "item": "tropicraft:chunk_wall_tiles",
+    "count": 6
+  }
+}

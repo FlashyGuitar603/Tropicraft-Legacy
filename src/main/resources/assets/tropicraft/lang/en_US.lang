@@ -128,9 +128,11 @@ tile.tropicraft.chunk_tiles_cracked.name=Cracked Chunk O' Tiles
 tile.tropicraft.chunk_chiseled.name=Chiseled Chunk O' Head
 tile.tropicraft.slab.chunk_bricks.name=Chunk O' Bricks Slab
 tile.tropicraft.slab.chunk_tiles.name=Chunk O' Tiles
-
 tile.tropicraft.chunk_stairs_bricks.name=Chunk O' Bricks Stairs
 tile.tropicraft.chunk_stairs_tiles.name=Chunk O' Tiles Stairs
+tile.tropicraft.chunk_wall.name=Chunk O' Wall
+tile.tropicraft.chunk_wall_bricks.name=Chunk O' Bricks Wall
+tile.tropicraft.chunk_wall_tiles.name=Chunk O' Tiles Wall
 
 # Item localizations
 
