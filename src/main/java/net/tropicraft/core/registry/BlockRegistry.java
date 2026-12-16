@@ -380,13 +380,13 @@ public class BlockRegistry extends TropicraftRegistry {
 
 		bongo = registerBlock(registry, new BlockBongoDrum(), Names.BONGO, new MultiBlockItemCreator(TropicraftBongos.VALUES));
 
-		bambooFenceGate = registerBlock(registry, (BlockFenceGate) new BlockFenceGate(BlockPlanks.EnumType.BIRCH).setHardness(2.0F).setResistance(5.0F), Names.BAMBOO_FENCE_GATE);
-		thatchFenceGate = registerBlock(registry, (BlockFenceGate) new BlockFenceGate(BlockPlanks.EnumType.BIRCH).setHardness(2.0F).setResistance(5.0F), Names.THATCH_FENCE_GATE);
-		chunkFenceGate = registerBlock(registry, (BlockFenceGate) new BlockFenceGate(BlockPlanks.EnumType.DARK_OAK).setHardness(2.0F).setResistance(30F), Names.CHUNK_FENCE_GATE);
+		bambooFenceGate = registerBlock(registry, (BlockTropicraftFenceGate) new BlockTropicraftFenceGate(BlockPlanks.EnumType.BIRCH, SoundType.PLANT).setHardness(2.0F).setResistance(5.0F), Names.BAMBOO_FENCE_GATE);
+		thatchFenceGate = registerBlock(registry, (BlockTropicraftFenceGate) new BlockTropicraftFenceGate(BlockPlanks.EnumType.BIRCH, SoundType.PLANT).setHardness(2.0F).setResistance(5.0F), Names.THATCH_FENCE_GATE);
+		chunkFenceGate = registerBlock(registry, (BlockTropicraftFenceGate) new BlockTropicraftFenceGate(BlockPlanks.EnumType.DARK_OAK, SoundType.STONE).setHardness(2.0F).setResistance(30F), Names.CHUNK_FENCE_GATE);
 
-		palmFenceGate = registerBlock(registry, (BlockFenceGate) new BlockFenceGate(BlockPlanks.EnumType.SPRUCE).setHardness(2.0F).setResistance(5.0F), Names.PALM_FENCE_GATE,
+		palmFenceGate = registerBlock(registry, (BlockTropicraftFenceGate) new BlockTropicraftFenceGate(BlockPlanks.EnumType.SPRUCE, SoundType.WOOD).setHardness(2.0F).setResistance(5.0F), Names.PALM_FENCE_GATE,
 		        new SimpleItemCreator(Names.PALM_FENCE_GATE, false).withOredict("fenceGateWood", OreDictionary.WILDCARD_VALUE));
-		mahoganyFenceGate = registerBlock(registry, (BlockFenceGate) new BlockFenceGate(BlockPlanks.EnumType.OAK).setHardness(2.0F).setResistance(5.0F), Names.MAHOGANY_FENCE_GATE,
+		mahoganyFenceGate = registerBlock(registry, (BlockTropicraftFenceGate) new BlockTropicraftFenceGate(BlockPlanks.EnumType.OAK, SoundType.WOOD).setHardness(2.0F).setResistance(5.0F), Names.MAHOGANY_FENCE_GATE,
 		        new SimpleItemCreator(Names.MAHOGANY_FENCE_GATE, false).withOredict("fenceGateWood", OreDictionary.WILDCARD_VALUE));
 
 		bambooFence = registerBlock(registry, new BlockTropicraftFence(bambooFenceGate, Material.WOOD, MapColor.SAND, SoundType.PLANT), Names.BAMBOO_FENCE);
