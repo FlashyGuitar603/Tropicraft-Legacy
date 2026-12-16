@@ -12,7 +12,7 @@
     "show_toast": true,
     "announce_to_chat": true
   },
-  "parent": "tropicraft:tropics/drink_pina_colada",
+  "parent": "tropicraft:tropics/root",
   "criteria": {
     "iron_helmet": {
       "trigger": "minecraft:inventory_changed",
