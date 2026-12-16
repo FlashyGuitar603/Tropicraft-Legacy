@@ -14,13 +14,7 @@ import net.tropicraft.configuration.GenRates;
 import net.tropicraft.core.common.Util;
 import net.tropicraft.core.common.config.TropicsConfigs;
 import net.tropicraft.core.common.enums.TropicraftFlowers;
-import net.tropicraft.core.common.worldgen.WorldGenBamboo;
-import net.tropicraft.core.common.worldgen.WorldGenCurvedPalms;
-import net.tropicraft.core.common.worldgen.WorldGenEIH;
-import net.tropicraft.core.common.worldgen.WorldGenLargePalmTrees;
-import net.tropicraft.core.common.worldgen.WorldGenNormalPalms;
-import net.tropicraft.core.common.worldgen.WorldGenTallFlower;
-import net.tropicraft.core.common.worldgen.WorldGenTropicalFlowers;
+import net.tropicraft.core.common.worldgen.*;
 import net.tropicraft.core.registry.BlockRegistry;
 
 /**
@@ -67,13 +61,11 @@ public class TCWorldGenerator implements IWorldGenerator {
 
                 // This doesn't work.
                 // Troubleshoting: https://github.com/MrFuzzihead/Tropicraft-Legacy/pull/44
-                /*
                 if (TropicsConfigs.genOverworldEIH && random.nextInt(GenRates.EIH_CHANCE) == 0) {
                     l = random.nextInt(62) + 64;
                     BlockPos eihPos = new BlockPos(k, l, i1);
                     (new WorldGenEIH(world, random)).generate(world, random, eihPos);
                 }
-                */
 
                 //*********** HERE TO BOTTOM ARE THINGS NECESSARY TO GET TO THE TROPICS ***********//
 
@@ -107,7 +99,7 @@ public class TCWorldGenerator implements IWorldGenerator {
 
                 // Pineapples
                 if (biome.getRainfall() > 0.3F && biome.getDefaultTemperature() > 0.0F) {
-                    if (TropicsConfigs.genOverworldPineapples && random.nextInt(TropicsConfigs.tallFlowerGenChanceOverworld) == 0) {
+                    if (TropicsConfigs.genOverworldPineapples && random.nextInt(TropicsConfigs.tallPineappleChanceOverworld) == 0) {
                         l = world.getHeight(chunkX, chunkZ);
                         BlockPos pineapplePos = new BlockPos(chunkX, l, chunkZ);
                         for (int t = 0; t < 3; t++) {

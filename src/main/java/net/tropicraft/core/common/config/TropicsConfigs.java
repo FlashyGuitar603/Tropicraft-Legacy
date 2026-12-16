@@ -47,7 +47,7 @@ public class TropicsConfigs {
     public static int maxBambooPerPatchTropics = GenRates.MAX_BAMBOO;
     public static boolean allowVolcanoEruption = true;
     public static int bambooGenChanceOverworld = GenRates.BAMBOO_CHANCE;
-    public static int tallFlowerGenChanceOverworld = GenRates.TALL_FLOWERS_CHANCE;
+    public static int tallPineappleChanceOverworld = 3;
     
     public static boolean onlyGenFlowersInTropicalBiomes = true;
 
@@ -139,7 +139,7 @@ public class TropicsConfigs {
         minBambooPerPatchTropics = config.getInt("minBambooPerPatchTropics", C_GENERATION, minBambooPerPatchTropics, 0, 1000, "Minimum amount of bamboo in a patch in the tropics");
         maxBambooPerPatchTropics = config.getInt("maxBambooPerPatchTropics", C_GENERATION, maxBambooPerPatchTropics, minBambooPerPatchTropics + 1, 1001, "Maximum amount of bamboo in a patch in the tropics");
         bambooGenChanceOverworld = config.getInt("bambooGenChanceOverworld", C_GENERATION, bambooGenChanceOverworld, 0, 1000, "Chance of bamboo spawn. Lower values = more common");
-        tallFlowerGenChanceOverworld = config.getInt("tallFlowerGenChanceOverworld", C_GENERATION, tallFlowerGenChanceOverworld, 0, 1000, "Chance of pineapple/iris spawn. Lower values = more common");
+        tallPineappleChanceOverworld = config.getInt("tallPineappleChanceOverworld", C_GENERATION, tallPineappleChanceOverworld, 0, 1000, "Chance of pineapple spawn in the Overworld. Lower values = more common");
 
         onlyGenFlowersInTropicalBiomes = config.get(C_GENERATION, "onlyGenFlowersInTropicalBiomesOverworld", onlyGenFlowersInTropicalBiomes, "Should Tropicraft flowers only generate in tropical biomes in the overworld?").getBoolean();
 
