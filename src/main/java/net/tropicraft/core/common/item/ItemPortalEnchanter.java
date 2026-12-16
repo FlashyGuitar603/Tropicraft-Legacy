@@ -27,7 +27,6 @@ import net.tropicraft.core.common.Util;
 import net.tropicraft.core.common.dimension.TeleporterTropics;
 import net.tropicraft.core.common.dimension.TropicraftWorldUtils;
 import net.tropicraft.core.registry.BlockRegistry;
-import net.tropicraft.core.registry.CreativeTabRegistry;
 
 public class ItemPortalEnchanter extends ItemTropicraft {
 
@@ -77,10 +76,15 @@ public class ItemPortalEnchanter extends ItemTropicraft {
 	        isDirectMode = Util.getTagCompound(itemstack).hasKey("DirectMode") ? Util.getTagCompound(itemstack).getBoolean("DirectMode") : false;   
 	    }
 
-		if (isDirectMode || entityplayer.capabilities.isCreativeMode) {
-			TropicraftWorldUtils.teleportPlayer((EntityPlayerMP) entityplayer);
-			return new ActionResult<ItemStack>(EnumActionResult.SUCCESS, itemstack);
+		if (entityplayer.capabilities.isCreativeMode) {
+			if (isDirectMode) {
+				TropicraftWorldUtils.teleportPlayer((EntityPlayerMP) entityplayer);
+				return new ActionResult<ItemStack>(EnumActionResult.SUCCESS, itemstack);
+			} else {
+				return new ActionResult<ItemStack>(EnumActionResult.PASS, itemstack);
+			}
 		}
+
 		RayTraceResult raytraceresult = this.rayTrace(world, entityplayer, false);
 
 		if (raytraceresult == null) {
