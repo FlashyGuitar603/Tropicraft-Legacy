@@ -489,6 +489,7 @@ tropicraft.gui.gear.tank.right.none=No right tank
 tropicraft.gui.suit.pink=Pink
 tropicraft.gui.suit.type=Suit Type: %s
 tropicraft.gui.suit.yellow=Yellow
+generator.TROPICS=Tropical Realm
 
 #Death message localization
 

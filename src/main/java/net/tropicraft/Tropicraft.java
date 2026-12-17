@@ -41,6 +41,7 @@ import net.tropicraft.core.common.event.ScubaHandlerCommon;
 import net.tropicraft.core.common.event.SpawnEvents;
 import net.tropicraft.core.common.item.scuba.ScubaCapabilities;
 import net.tropicraft.core.common.network.TCPacketHandler;
+import net.tropicraft.core.common.worldgen.TCWorldType;
 import net.tropicraft.core.common.worldgen.overworld.TCWorldGenerator;
 import net.tropicraft.core.encyclopedia.TropicalBook;
 import net.tropicraft.core.proxy.CommonProxy;
@@ -62,6 +63,8 @@ public class Tropicraft {
 
 	@CapabilityInject(WorldDataInstance.class)
 	public static final Capability<WorldDataInstance> WORLD_DATA_INSTANCE = null;
+
+	public static TCWorldType tcWorldType;
 
 	@EventHandler
 	public void preInit(FMLPreInitializationEvent event) {
@@ -87,6 +90,7 @@ public class Tropicraft {
 
 	@EventHandler
 	public void init(FMLInitializationEvent event) {
+		//tcWorldType = new TCWorldType();
 		TCPacketHandler.init();
 		CompatRegistry.init();
 		BrewingRegistry.addRecipes();
