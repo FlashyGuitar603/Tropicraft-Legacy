@@ -1,6 +1,24 @@
+7.1.9.130 for 1.12.2
+New
+- Added Bamboo Chests and Crafting Tables to their respective ore dictionaries (_BIG_G_)
+- Added Chunk Bricks, Cracked and Mossy, Tiles and Cracked Tiles, both with slabs, stairs and walls as well as Chiseled Chunk (_BIG_G_)
+- Added a config option to adjust how common pineapples are in the overworld (_BIG_G_)
+
+Changes
+- Renamed most chunk related blocks to remove the "Head" (ex: Chunk O' Slab, Chunk O' Fence, etc.) (_BIG_G_)
+- The advancement for crafting scale armor has been changed to parent the root advancement in its category (_BIG_G_)
+
+Fixes
+- Fixed most blocks not being flameable except slabs for now (_BIG_G_)
+- Fixed Bamboo Flower Pots not dropping their contents when broken (_BIG_G_)
+- Fixed both states of the Portal Enchanter teleporting the player to the tropics while in creative mode (_BIG_G_)
+- Fixed seaweed blocks not displaying anything when looked at with waila (_BIG_G_)
+- Fixed fence gates using the wrong soundtypes (_BIG_G_)
+- Fixed the advancement for drinking piña coladas being triggered by eating anything else, advancement is still not obtainable ;(
+
 7.1.9.129 for 1.12.2
 New
-- Added forge fluid buckets for tropics water and tropics portal water for the sake of mod compatibility, for the time being the regular tropics water bucket will be left untouched (_BIG_G_)
+- Added a forge fluid bucket for tropics water for the sake of mod compatibility, for the time being the regular tropics water bucket will be left untouched (_BIG_G_)
 - Clay can now spawn rarely on the sides of tropical rivers but more commonly between rainforests (_BIG_G_)
 
 Changes

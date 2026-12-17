@@ -3,83 +3,71 @@
 - Bamboo fishing rods don't work at all???
 - Easter Island Head structures are supposed to spawn in the overworld too???
 - Jumping while having the fire boots equipped above lava will kick you to the bottom of the pool?
-- Mahogany leaves drop fewer saplings then even jungle trees, making then not renewable
+- Leaves drop fewer saplings then even jungle trees, making then not renewable?
 - Monkeys do not get nausea from drinking piña coladas?
+- Water world seed???? -4095751864491676558
+- Trimix Gas has no uses?
 
 ## FIX ##
 
-- Add signs and pressure plates
-- Caught in the rain advancement is triggered by drinking anything but a piña colada???
+- Caught in the rain advancement cannot be triggered due to tropical cocktails not being considered consumables by the game
+- Chunk walls have 30 blast resistance instead of 90
+- Coral fails to display its name when looked at with wayla, a similar bug happens with Galacticraft's fluid grate
+- Disabling the swimming animation while swimming causes the player to lose all gravity, yeah screw gravity
 - Encyclopedia entries for tropical drinks all list piña colada recipes
+- Fences will still connect to gates even when said gates are facing the fence perpendicularly
 - Fix "Drifting into the tropics" loading screen being broken when FermiumASM is present
 - Fix bamboo fishing rods stacking if bought from koa Fisherman
-- Fix Bamboo Flower Pots: - Not dropping the flower they contain (present as early as TC 7.0 for 1.10.2 and somehow even more broken in 1.7); - Trying to put a pineapple or iris flower in a bamboo flower pot will cause the item to be consumed but not displayed in the pot itself (present as early as TC 7.0 for 1.10.2, most likely this relied on a bug from 1.7 that let flowerpots display any item or block inside of them that got fixed in 1.8)
 - Fix bamboo, shaka, manganese, kelp and coral worldgen features spawning so square
-- Fix buried treasures not spawning (in 1.7 they were marked by patches of purified sand)
-- Fix cascading worldgen lag while in the tropics
+- Fix buried treasures not spawning as the logic never gets past the "looking for a good spod" part (in 1.7 they were marked by patches of purified sand)
+- Fix cascading worldgen lag while in the tropics, a spark profile shows this to be caused by tropicraft's biome decorator taking upwards of 30% of all server processing time
 - Fix chunk o head blocks not covering the inside of volcano's all the way to bedrock
-- Fix crash caused by incompatibility with buildcraft's biome systems, see "BiomeInitializer" and "BiomeProviderTropicraft" from BC and TC respectively, Buildcraft sees a biome named tc_tropics and throws an error
+- Fix crash caused by incompatibility with buildcraft's biome systems, see "BiomeInitializer" and "BiomeProviderTropicraft" from BC and TC respectively, Buildcraft sees a biome named tc_tropics and throws an error, a similar crash happens with Traverse
 - Fix Easter Island Heads not going back to sleep properly after being awakened by the player or getting angry from players walking nearby
-- Fix fence gates using the wrong soundtypes
 - Fix flippers not doing anything when config "enableSwimAnimation" is set to false or when Aqua Acrobatics is present
 - Fix incompatibility with Roughly Enough IDs
-- Fix incompatibility with Traverse
 - Fix Koa Fisherman AI breaking when given bamboo fishing rods
 - Fix Koa Fisherman being able to hook other entities and breaking their AI
 - Fix Koa Fisherman not being able to place fishing loot in the first half of double bamboo chests
 - Fix Koa Hunter AI not being able to shoot darts with the dart gun
 - Fix lighting on thatch roofing (optifine bug)
-- Fix massive lag spike upon trying to cover up a volcano
-- Fix miss matched block blast resistance for Chunk Slab and all fences
+- Fix massive lag spike upon trying to cover up a volcano, the fewer the gaps the longer the lag spike, running a spark profile this appears to be a terrible code from minecraft constantly updating lighting
 - Fix multimob's dummy mob spawning all over the place in the tropics
 - Fix right clicking on a mob in creative mode not giving you their spawn egg
-- Fix seaweed being able to spawn above the surface of the water
+- Fix seaweed being able to spawn right below the surface of the water
+- Fix Slabs having far more blast resistance then they should
+- Fix thatch. roofing and bamboo stairs as well as fences having no block hardness
 - Fix the bamboo crafting table not being unable to use the "Move Items" option with JEI/HEI
 - Fix the forestry grafter dropping palm saplings when breaking any tropicraft leaves
 - Fix Tiki Torches not breaking after the fence they were placed on is broken
 - Fix tropics hostile mobs still tracking down players even in peaceful/creative
-- Fix volcano's not being able to erupt due to gutted volcano block logic (was removed in 1.7 because it was too distributive for the love tropics events)
+- Fix volcano's not being able to erupt due to gutted volcano block logic (was removed in 1.7 because)
 - Fix water logged tropicraft fences making a gap in the water model
 - Fix Z axis infighting on items like the love tropics shells and cocktails
+- Monkeys chase after any dropped cocktail, but can only drink Piña Coladas and even when said cocktails are removed monkeys continue to walk towards their last position
+- Naturally generated seaweed sometimes cannot be picked up
+- Pineapples and coconuts can only be chopped with items that extend of off ItemSword, check BlockEvents.java
+- Placing tropical water buckets inplace of vanilla water doesn't cause said water to get replaced or vice versa
+- Renaming bamboo chests in an anvil breaks their gui name
+- Scuba harness gui braks item tooltips
 - Shipwrecks spawn lots of air pockets when replacing blocks
 - The bottom of Home Trees almost exclusively spawns buried making the spawners at the bottom never get any use
 - The spawn coconut logic inside BlockTropicraftLog.java is able to both detect palm leaf blocks one block above a palm log even if there's an air gap between the two and even replace blocks on the sides of the logs with coconuts
 - Tropical fertilizer doesn't work in a dispenser
+- Tropicraft portals built in the overworld fail to generate two out of three tiki torch blocks in the north-west corner
 - Tropics water buckets can be used as empty buckets in a thermal fluid transposer???
+- Trying to put a pineapple or iris flower in a bamboo flower pot will cause the item to be consumed but not displayed in the pot itself (present as early as TC 7.0 for 1.10.2, most likely this relied on a bug from 1.7 that let flowerpots display any item or block inside of them that got fixed in 1.8)
 - Using Waila to look at Koa says they have villager professions??? (which was allegedly fixed back in 1.7???)
-
-## MAYBE ##
-
-- Add "Assorted Nuts"...?
-- Add a Tropics worldtype
-- Add bamboo-glass boat?
-- Add some sort of modded recipe to turn azurite into copper?
-- Add somehow cocoa beans to the tropics?
-- Add Unlimited Chiselworks compat
-- Bring back Ashen Mask blur overlay?
-- Bring back coral sands spawning on beaches OR modify coral sands encyclopedia description
-- Bring back growable Iris flowers similar to pineapples?
-- Bring back the old magic mushroom encyclopedia description?: "Found only in rainforests, these mushrooms are rumored to have contributed to Nigel Winthrope's disappearance."
-- Change Koa Fisherman being able to fish tropical fishes while in other dimensions?
-- Disable collision and make Bamboo Shoots break instantly like in TC 1.5.2?
-- Finish reimplementing unused enchants from 1.4-1.6?
-- Fix Donation Block no longer working?
-- Generate podzol in surface caves?
-- Implement Lava Slinger? https://tropicraft.fandom.com/wiki/Lava_slinger
-- Implement Souzium Aqua Ore or some other way to craft the tools?
-- Make koa trades unlock like villager trades?
-- Make the tiki torch look more like a tiki torch?
-- Rebalance tool stats?
-- What is Chunk Hammer and Chunk Wedge from TC 3.0.0?
---- Add tinkers construct compatibility, also figure out what that'd mean?
 
 ## TODO ##
 
-- Add a config option to increase or decrease gen rates for overworld pineapples
+- Add Chunk O' Furnace
+- Add Chisel support for chunk related blocks
 - Add compatibility with Future MC's stone cutter and flower types
 - Add crafttweaker support for the drink mixer
 - Add crafttweaker support for the sifter
 - Add custom damage source for darts
+- Add Dynamic/Dramatic tree support
 - Add JEI support for the Drink Mixer
 - Add JER support for tropical mobs
 - Add Journey Map mob icon support https://teamjm.github.io/journeymap-docs/5.9.x/tools/custom-mob-icons/
@@ -104,6 +92,7 @@
 - Make Iron Golems Ignore Tropi Creepers and Easter Island Heads
 - Make only adult turtles drop turtle shells (- Fixed adult turtles not dropping turtle shells)
 - Make pineapple cake only stack to 1?
+- Make seaweed farmable like crops
 - Make trapdoors work as furnace fuels
 - Make tropical water buckets vaporize in the nether OR replace them with forge buckets
 - piña coladas aren't treated as food by other mods
@@ -118,6 +107,37 @@
 - Update bamboo flower pot item texture to better match the vanilla flower pot
 - Update languages: french, russian, chinese, etc.
 - Update sapling_palm.png, make it actually look like a palm tree
+
+## MAYBE ##
+
+- Add "Assorted Nuts"...?
+- Add a Tropics worldtype
+- Add bamboo-glass boat?
+- Add more tropical themed foods?
+- Add signs, buttons and pressure plates for chunk, mahogany, palm and bamboo
+- Add some sort of modded recipe to turn azurite into copper?
+- Add somehow cocoa beans to the tropics?
+- Add tinkers construct compatibility, also figure out what that'd mean?
+- Add Unlimited Chiselworks compat
+- Backport flowering mahogany bushes?
+- Backport mahogany trees spawning covered in vines?
+- Bring back Ashen Mask blur overlay?
+- Bring back coral sands spawning on beaches OR modify coral sands encyclopedia description
+- Bring back growable Iris flowers similar to pineapples?
+- Bring back the old magic mushroom encyclopedia description?: "Found only in rainforests, these mushrooms are rumored to have contributed to Nigel Winthrope's disappearance."
+- Change Koa Fisherman being able to fish tropical fishes while in other dimensions?
+- Coral blocks are supposed to be able to spawn piranha fishes every once in a while?
+- Disable collision and make Bamboo Shoots break instantly like in TC 1.5.2?
+- Finish reimplementing unused enchants from 1.4-1.6?
+- Fix Donation Block no longer working?
+- Generate podzol in surface caves?
+- Implement Lava Slinger? https://tropicraft.fandom.com/wiki/Lava_slinger
+- Implement Souzium Aqua Ore or some other way to craft the tools?
+- Make koa trades unlock like villager trades?
+- Make the tiki torch look more like a tiki torch?
+- Rebalance tool stats?
+- Should Chunk O' Furnace look more like easter island heads?
+- What is Chunk Hammer and Chunk Wedge from TC 3.0.0?
 
 ## Dart Gun ##
 

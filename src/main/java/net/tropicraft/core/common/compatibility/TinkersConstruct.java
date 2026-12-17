@@ -1,3 +1,4 @@
+/*
 package net.tropicraft.core.common.compatibility;
 
 public class TinkersConstruct {
@@ -8,3 +9,4 @@ public class TinkersConstruct {
 
     public static void postInit() {}
 }
+*/

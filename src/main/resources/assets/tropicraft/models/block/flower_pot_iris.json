@@ -1,6 +1,7 @@
 {
-    "parent": "tropicraft:block/flower_pot_cross",
+    "parent": "tropicraft:block/flower_pot_cross_double",
     "textures": {
-        "plant": "tropicraft:blocks/iris_upper"
+        "plant_upper": "tropicraft:blocks/iris_upper",
+        "plant_lower": "tropicraft:blocks/iris_lower"
     }
 }
