@@ -14,14 +14,12 @@
     },
     "parent": "tropicraft:tropics/craft_pina_colada",
     "criteria": {
-        "drink_pina_colada": {
+        "tropical_cocktail": {
             "trigger": "minecraft:consume_item",
             "conditions": {
-                "items": [
-                    {
-                        "item": "tropicraft:cocktail"
-                    }
-                ]
+                "item": {
+                    "item": "tropicraft:cocktail"
+                }
             }
         }
     }
