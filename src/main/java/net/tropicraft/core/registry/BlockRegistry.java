@@ -206,6 +206,8 @@ public class BlockRegistry extends TropicraftRegistry {
 	public static Block thatchTrapdoor;
 
 	public static Block bambooCraftingTable;
+	public static Block chunkFurnace;
+	public static Block chunkFurnaceLit;
 
 	public static BlockTropicraftSlab slabs;
 	public static BlockTropicraftSlab doubleSlabs;
@@ -377,6 +379,10 @@ public class BlockRegistry extends TropicraftRegistry {
 
 		bambooCraftingTable = registerBlock(registry, new BlockBambooCraftingTable(), Names.BAMBOO_CRAFTING_TABLE,
 				new SimpleItemCreator(Names.BAMBOO_CRAFTING_TABLE, true).withOredict("workbench", OreDictionary.WILDCARD_VALUE));
+
+		chunkFurnace = registerBlock(registry, new BlockChunkFurnace(false), Names.CHUNK_FURNACE,
+				new SimpleItemCreator(Names.CHUNK_FURNACE, true).withOredict("furnace", OreDictionary.WILDCARD_VALUE));
+		chunkFurnaceLit = registerBlock(registry, new BlockChunkFurnace(false).setLightLevel(0.875F), Names.CHUNK_FURNACE_LIT/*, (IBlockItemRegistrar) null*/);
 
 		bongo = registerBlock(registry, new BlockBongoDrum(), Names.BONGO, new MultiBlockItemCreator(TropicraftBongos.VALUES));
 

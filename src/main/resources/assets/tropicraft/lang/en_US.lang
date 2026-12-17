@@ -133,6 +133,7 @@ tile.tropicraft.chunk_stairs_tiles.name=Chunk O' Tiles Stairs
 tile.tropicraft.chunk_wall.name=Chunk O' Wall
 tile.tropicraft.chunk_wall_bricks.name=Chunk O' Bricks Wall
 tile.tropicraft.chunk_wall_tiles.name=Chunk O' Tiles Wall
+tile.tropicraft.chunk_furnace.name=Chunk O' Furnace
 
 # Item localizations
 

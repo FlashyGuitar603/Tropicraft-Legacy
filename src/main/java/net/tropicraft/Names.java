@@ -80,6 +80,8 @@ public final class Names {
 	public static final String TROPICS_PORTAL_TELEPORTER = "portal_teleporter";
 	public static final String TROPICS_WATER = "water";
 	public static final String VOLCANO = "volcano";
+	public static final String CHUNK_FURNACE = "chunk_furnace";
+	public static final String CHUNK_FURNACE_LIT = "chunk_furnace_lit";
 
 	// Item names
 	public static final String[] EGG_NAMES = {"iguana", "starfish", "greenfrog", "redfrog", "yellowfrog", "bluefrog",

@@ -1,0 +1,9 @@
+{
+  "parent": "block/orientable",
+  "textures": {
+    "up": "tropicraft:blocks/chunk_furnace_top",
+    "front": "tropicraft:blocks/chunk_furnace_front",
+    "side": "tropicraft:blocks/chunk_furnace_side",
+    "down": "tropicraft:blocks/chunk_furnace_bottom"
+  }
+}

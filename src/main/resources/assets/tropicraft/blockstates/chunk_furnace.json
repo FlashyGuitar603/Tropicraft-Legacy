@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "tropicraft:chunk_furnace" },
+    "facing=south": { "model": "tropicraft:chunk_furnace", "y": 180 },
+    "facing=west":  { "model": "tropicraft:chunk_furnace", "y": 270 },
+    "facing=east":  { "model": "tropicraft:chunk_furnace", "y": 90 }
+  }
+}
