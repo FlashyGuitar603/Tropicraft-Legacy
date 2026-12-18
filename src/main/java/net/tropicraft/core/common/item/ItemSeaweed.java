@@ -35,17 +35,17 @@ public class ItemSeaweed extends ItemTropicraft {
             IBlockState iblockstate = worldIn.getBlockState(pos);
             Block block = iblockstate.getBlock();
             ItemStack itemstack = player.getHeldItem(hand);
-            
+
             // If not tropics sand, exit
             if (block != BlockRegistry.sands) {
                 return EnumActionResult.FAIL;
             }
-            
+
             // If wrong kind of tropics sand, exit
             if (iblockstate.getValue(BlockTropicraftSands.VARIANT) != TropicraftSands.FOAMY) {
                 return EnumActionResult.FAIL;
             }
-            
+
             // All is well
             if (player.canPlayerEdit(pos, facing, itemstack)) {
                 IBlockState state = BlockRegistry.seaweed.getDefaultState();
@@ -63,7 +63,7 @@ public class ItemSeaweed extends ItemTropicraft {
                 return EnumActionResult.SUCCESS;
             }
         }
-        
+
         return EnumActionResult.PASS;
     }
 }

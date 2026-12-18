@@ -46,7 +46,11 @@ public class BlockSeaweed extends BlockTropicraft {
         private double swayDelay;
         private int maxHeight;
 
-        public void initRandomHeights() {
+		public TileSeaweed() {
+			initRandomHeights();
+		}
+
+		public void initRandomHeights() {
 			this.setHeight(rand.nextInt(5) + 1);
 			this.setMaxHeight(rand.nextInt(10) + 5);
 
@@ -54,13 +58,15 @@ public class BlockSeaweed extends BlockTropicraft {
 			this.setMaxHeight(15);*/
 		}
 
-        @Override
-        protected void setWorldCreate(World worldIn) {
-            super.setWorldCreate(worldIn);
-            if (!worldIn.isRemote) {
-                worldIn.scheduleUpdate(getPos(), BlockRegistry.seaweed, 5);
-            }
-        }
+		/**
+		 * Called when this is first added to the world (by {@link World#addTileEntity(TileEntity)}).
+		 * Override instead of adding {@code if (firstTick)} stuff in update.
+		 */
+		@Override
+		public void onLoad() {
+			revalidateHeight();
+			recalculateClientBB();
+		}
 
         public void syncTileEntity() {
         	if (getWorld() == null || getWorld().isRemote) return;
@@ -113,14 +119,14 @@ public class BlockSeaweed extends BlockTropicraft {
 			}
 			return cachedBB;
 		}
-		
+
 		@Override
 		public double getMaxRenderDistanceSquared() {
 			// Show more seaweed when the player is higher up
-//			return MathHelper.clamp(((Minecraft.getMinecraft().getRenderViewEntity().posY - 40) / 12), 0.2, 4) * super.getMaxRenderDistanceSquared();
+            // return MathHelper.clamp(((Minecraft.getMinecraft().getRenderViewEntity().posY - 40) / 12), 0.2, 4) * super.getMaxRenderDistanceSquared();
 			return super.getMaxRenderDistanceSquared() * 2;
 		}
-		
+
 		@Override
 		public boolean hasFastRenderer() {
 			return true;
@@ -129,7 +135,7 @@ public class BlockSeaweed extends BlockTropicraft {
 		public int getMaxHeight() {
         	return this.maxHeight;
 		}
-		
+
 		public void setMaxHeight(int newMax) {
 		    this.maxHeight = newMax;
 		}
@@ -144,16 +150,16 @@ public class BlockSeaweed extends BlockTropicraft {
         	    recalculateClientBB();
         	}
 		}
-		
+
 		public Vec3d getOffset() {
 			return offset;
 		}
-		
+
 		/** The angle of sway, in radians, on 0..2PI */
 		public double getSwayAngle() {
 			return swayAngle;
 		}
-		
+
 		/** The amount of delay (offset from tick count) for the sway animation, in ticks */
 		public double getSwayDelay() {
 			return swayDelay;
@@ -240,7 +246,7 @@ public class BlockSeaweed extends BlockTropicraft {
     public void randomTick(World world, BlockPos pos, IBlockState state, Random random) {
         tryGrow(world, pos);
     }
-	
+
 	private void tryGrow(World world, BlockPos pos) {
 		if (world.rand.nextInt(GROWTH_CHANCE) != 0) return;
 	    TileSeaweed tileEnt = (TileSeaweed)world.getTileEntity(pos);
@@ -249,27 +255,27 @@ public class BlockSeaweed extends BlockTropicraft {
 	        tileEnt.syncTileEntity();
 	    }
 	}
-	
+
 	@Override
 	public boolean hasTileEntity(IBlockState state) {
 		return true;
 	}
-	
+
 	@Override
 	public TileEntity createTileEntity(World world, IBlockState state) {
 		return new TileSeaweed();
 	}
-	
+
 	@Override
 	public Item getItemDropped(IBlockState state, Random rand, int fortune) {
 	    return Item.getItemFromBlock(BlockRegistry.sands);
 	}
-	
+
 	@Override
 	public int damageDropped(IBlockState state) {
 	    return TropicraftSands.FOAMY.getMeta();
 	}
-	
+
 	@Override
 	public boolean canRenderInLayer(IBlockState state, BlockRenderLayer layer) {
 		return layer == BlockRenderLayer.SOLID || layer == BlockRenderLayer.TRANSLUCENT;
