@@ -14,17 +14,16 @@ import net.minecraft.world.BossInfo;
 import net.minecraft.world.BossInfoServer;
 import net.minecraft.world.World;
 import net.tropicraft.core.common.entity.EntityLand;
-import net.tropicraft.core.registry.ItemRegistry;
 
 import javax.annotation.Nullable;
 
-import static net.tropicraft.core.registry.LootRegistry.iguana;
+import static net.tropicraft.core.registry.LootRegistry.elderHammerhead;
 import static net.tropicraft.core.registry.LootRegistry.shark;
 
 public class EntityShark extends EntityTropicraftWaterBase implements IPredatorDiet {
 
 	private static final DataParameter<Boolean> IS_BOSS = EntityDataManager.<Boolean>createKey(EntityShark.class, DataSerializers.BOOLEAN);
-	
+
 	private final BossInfoServer bossInfo = (BossInfoServer) (new BossInfoServer(this.getDisplayName(), 
 			BossInfo.Color.BLUE, BossInfo.Overlay.PROGRESS));
 	private ArrayList<EntityPlayerMP> bossTargets = new ArrayList<EntityPlayerMP>();
@@ -37,14 +36,17 @@ public class EntityShark extends EntityTropicraftWaterBase implements IPredatorD
 		this.setExpRate(5);
 		this.setApproachesPlayers(true);
 		this.setFishable(true);
-		//this.setDropStack(ItemRegistry.fertilizer, 3);
 		this.setMaxHealth(10);
 		this.setAttackDamage(4f);
 	}
 
 	@Nullable
 	protected ResourceLocation getLootTable() {
-		return shark;
+		if (isBoss()) {
+			return elderHammerhead;
+		} else {
+			return shark;
+		}
 	}
 
 	@Override
@@ -61,11 +63,9 @@ public class EntityShark extends EntityTropicraftWaterBase implements IPredatorD
 			if (!hasSetBoss) {
 				this.setBossTraits();
 			}
-			
-			
+
 			if (!world.isRemote) {
-				
-				
+
 				// Search for suitable target
 				EntityPlayer nearest = world.getClosestPlayerToEntity(this, 64D);
 				if (nearest != null) {
@@ -85,7 +85,7 @@ public class EntityShark extends EntityTropicraftWaterBase implements IPredatorD
 				} else {
 					clearBossTargets();
 				}
-				
+
 				// Heal if no target
 				if (this.getHealth() < this.getMaxHealth() && this.ticksExisted % 80 == 0 && this.aggressTarget == null) {
 					this.heal(1f);
@@ -95,7 +95,6 @@ public class EntityShark extends EntityTropicraftWaterBase implements IPredatorD
 				this.bossInfo.setPercent(this.rangeMap(this.getHealth(), 0, this.getMaxHealth(), 0, 1));
 			}
 		}
-
 	}
 
 	private void clearBossTargets() {
@@ -110,7 +109,6 @@ public class EntityShark extends EntityTropicraftWaterBase implements IPredatorD
 	private void setBossTraits() {
 		this.setSize(2.5F, 1.5F);
 		this.setAttackDamage(8f);
-		this.setDropStack(ItemRegistry.yellowFlippers, 1);
 		this.setCustomNameTag("Elder Hammerhead");
 		this.setSwimSpeeds(1.1f, 2.2f, 1.5f, 3f, 5f);
 		this.setMaxHealth(20);

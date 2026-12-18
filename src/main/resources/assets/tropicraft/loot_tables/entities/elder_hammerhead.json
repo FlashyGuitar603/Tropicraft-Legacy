@@ -1,0 +1,36 @@
+{
+  "pools": [
+    {
+      "name": "elder_hammerhead",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "tropicraft:yellow_flippers",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "set_count",
+              "count": 1
+            },
+            {
+              "function": "looting_enchant",
+              "count": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "fertilizer",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "loot_table",
+          "name": "tropicraft:entities/shark",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

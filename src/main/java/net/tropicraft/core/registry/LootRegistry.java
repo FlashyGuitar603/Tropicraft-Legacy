@@ -40,6 +40,7 @@ public class LootRegistry extends TropicraftRegistry {
     public static ResourceLocation piranha;
     public static ResourceLocation sardine;
     public static ResourceLocation shark;
+    public static ResourceLocation elderHammerhead;
     public static ResourceLocation tropicalFish;
 
     //public static ResourceLocation ;
@@ -80,6 +81,7 @@ public class LootRegistry extends TropicraftRegistry {
         piranha = LootTableList.register(new ResourceLocation(Info.MODID, "entities/piranha"));
         sardine = LootTableList.register(new ResourceLocation(Info.MODID, "entities/sardine"));
         shark = LootTableList.register(new ResourceLocation(Info.MODID, "entities/shark"));
+        elderHammerhead = LootTableList.register(new ResourceLocation(Info.MODID, "entities/elder_hammerhead"));
         tropicalFish = LootTableList.register(new ResourceLocation(Info.MODID, "entities/tropical_fish"));
 
         // = LootTableList.register(new ResourceLocation(Info.MODID, "entities/"));
