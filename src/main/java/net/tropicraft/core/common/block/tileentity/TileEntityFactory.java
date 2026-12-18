@@ -15,19 +15,21 @@ public class TileEntityFactory {
     public static TileEntity getBambooChestTE() {
         return new TileEntityBambooChest();
     }
+
     /*
     public static TileEntity getBambooMugTE() {
         return new TileEntityBambooMug();
     }
+
+    public static TileEntity getCurareBowlTE() {
+        return new TileEntityCurareBowl();
+    }
+
+    public static TileEntity getFirePitTE() {
+        return new TileEntityFirePit();
+    }
     */
-    //    public static TileEntity getCurareBowlTE() {
-    //        return new TileEntityCurareBowl();
-    //    }
-    //
-    //    public static TileEntity getFirePitTE() {
-    //        return new TileEntityFirePit();
-    //    }
-    //
+
     public static TileEntity getFlowerPotTE() {
         return new TileEntityTropicraftFlowerPot();
     }
@@ -46,5 +48,9 @@ public class TileEntityFactory {
 
     public static TileEntity getDrinkMixerTE() {
         return new TileEntityDrinkMixer();
+    }
+
+    public static TileEntity getChunkFurnaceTE() {
+        return new TileEntityChunkFurnace();
     }
 }

@@ -10,6 +10,9 @@ public class BlockTropicraftStairsFuzzy extends BlockTropicraftStairs {
 		super(modelState);
 		this.setDefaultState(getDefaultState().withProperty(FACING, EnumFacing.EAST));
 		this.useNeighborBrightness = true;
+		this.setHardness(0.2F);
+		this.setResistance(0F);
+		this.setHarvestLevel("axe", 0);
 	}
 
 	@Override

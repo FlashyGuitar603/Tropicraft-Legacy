@@ -45,39 +45,40 @@ public class BlockTropicraftFence extends BlockFence {
     }
     
     public static final IProperty<WaterState> WATER = PropertyEnum.create("water", WaterState.class);
-    
+
     private final BlockFenceGate gate;
-	
+
 	public BlockTropicraftFence(BlockFenceGate fenceGate, Material material, MapColor mapColor, SoundType soundType) {
 		super(material, mapColor);
 		this.useNeighborBrightness = true;
 		this.setSoundType(soundType);
+		this.setHarvestLevel("axe", 0);
 		this.setDefaultState(getDefaultState().withProperty(WATER, WaterState.NONE));
 		this.gate = fenceGate;
 	}
-	
+
 	@Override
 	protected @Nonnull BlockStateContainer createBlockState() {
 	    IProperty<?>[] superProps = super.createBlockState().getProperties().toArray(new IProperty<?>[4]);
 	    return new BlockStateContainer(this, ArrayUtils.addAll(superProps, WATER, BlockFluidBase.LEVEL));
 	}
-	
+
 	@Override
 	public int getMetaFromState(IBlockState state) {
 	    return state.getValue(WATER).ordinal();
 	}
-	
+
 	@Override
 	public IBlockState getStateFromMeta(int meta) {
 	    return getDefaultState().withProperty(WATER, WaterState.values()[meta % WaterState.values().length]);
 	}
-	
+
 	@Override
 	public void onBlockAdded(World worldIn, BlockPos pos, IBlockState state) {
 	    super.onBlockAdded(worldIn, pos, state);
 	    updateWaterState(state, worldIn, pos);
 	}
-	
+
 	@Override
 	public IBlockState getStateForPlacement(World world, BlockPos pos, EnumFacing facing, float hitX, float hitY, float hitZ, int meta, EntityLivingBase placer, EnumHand hand) {
 	    return getWaterState(super.getStateForPlacement(world, pos, facing, hitX, hitY, hitZ, meta, placer, hand), world, pos);
@@ -120,7 +121,7 @@ public class BlockTropicraftFence extends BlockFence {
 	public @Nonnull Material getMaterial(IBlockState state) {
 	    return state.getValue(WATER) == WaterState.NONE ? super.getMaterial(state) : Material.WATER;
 	}
-    
+
     @Override
     public boolean isReplaceable(IBlockAccess worldIn, BlockPos pos) {
         return false;
@@ -130,7 +131,7 @@ public class BlockTropicraftFence extends BlockFence {
     public boolean canRenderInLayer(IBlockState state, BlockRenderLayer layer) {
         return layer == BlockRenderLayer.SOLID || layer == BlockRenderLayer.TRANSLUCENT;
     }
-	
+
 	@Override
 	@Deprecated
 	public float getBlockHardness(IBlockState blockState, World worldIn, BlockPos pos) {

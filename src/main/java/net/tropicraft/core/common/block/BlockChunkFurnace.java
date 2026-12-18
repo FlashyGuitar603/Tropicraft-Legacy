@@ -28,6 +28,7 @@ import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.Mirror;
 import net.minecraft.util.Rotation;
 import net.minecraft.util.SoundCategory;
+import net.tropicraft.core.common.block.tileentity.TileEntityFactory;
 
 import java.util.Random;
 
@@ -139,7 +140,7 @@ public class BlockChunkFurnace extends BlockContainer
     }
 
     /**
-     * Called when the block is right clicked by a player.
+     * Called when the block is right-clicked by a player.
      */
     @Override
     public boolean onBlockActivated(World worldIn, BlockPos pos, IBlockState state, EntityPlayer playerIn, EnumHand hand, EnumFacing facing, float hitX, float hitY, float hitZ)
@@ -193,7 +194,7 @@ public class BlockChunkFurnace extends BlockContainer
     @Override
     public TileEntity createNewTileEntity(World worldIn, int meta)
     {
-        return new TileEntityChunkFurnace();
+        return TileEntityFactory.getChunkFurnaceTE();
     }
 
     /**

@@ -14,6 +14,7 @@ public class BlockTropicraftPlank extends BlockTropicraftEnumVariants<Tropicraft
 		super(mat, TropicraftPlanks.class);
 		this.disableStats();
 		this.setHardness(2.0F);
+		this.setResistance(5.0F);
 		this.setSoundType(SoundType.WOOD);
 		this.setHarvestLevel("axe", 0);
 	}

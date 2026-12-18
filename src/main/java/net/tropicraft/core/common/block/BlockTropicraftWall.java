@@ -14,6 +14,7 @@ public class BlockTropicraftWall extends BlockWall {
     public BlockTropicraftWall(float hardness) {
         super(net.minecraft.init.Blocks.STONE);
         this.setHardness(hardness);
+        this.setResistance(30F);
         this.setDefaultState(this.blockState.getBaseState()
                 .withProperty(UP, Boolean.valueOf(false))
                 .withProperty(NORTH, Boolean.valueOf(false))

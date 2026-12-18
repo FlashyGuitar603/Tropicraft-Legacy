@@ -25,7 +25,8 @@ public class BlockBundle extends BlockTropicraftEnumVariants<TropicraftBundles> 
 	public BlockBundle(Material mat) {
 		super(mat, TropicraftBundles.class);
 		this.setSoundType(SoundType.PLANT);
-		//TODO: Figure out harvesting of bundles: this.setHarvestLevel("axe", 0);
+		//TODO: Figure out harvesting of bundles:
+		this.setHarvestLevel("axe", 0);
 		this.setDefaultState(this.getDefaultState().withProperty(BUNDLE_AXIS, BlockLog.EnumAxis.Y));
 	}
 
